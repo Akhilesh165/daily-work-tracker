@@ -25,7 +25,7 @@ A sleek, dark-themed daily work tracker that runs entirely in the browser — no
 3. Done — no install needed
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/daily-work-tracker.git
+git clone https://github.com/Akhilesh165/daily-work-tracker.git
 cd daily-work-tracker
 open index.html   # macOS
 # or double-click index.html on Windows/Linux
@@ -36,7 +36,7 @@ open index.html   # macOS
 1. Push this repo to GitHub
 2. Go to **Settings → Pages**
 3. Set source to `main` branch, `/ (root)`
-4. Your tracker will be live at `https://YOUR_USERNAME.github.io/daily-work-tracker`
+4. Your tracker will be live at `https://Akhilesh165.github.io/daily-work-tracker`
 
 ### Option 3 — Local server (optional)
 
