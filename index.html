@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkLog — Daily Work Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="topbar">
+    <div class="logo">WORKLOG</div>
+    <div class="topbar-right">
+      <span id="current-date"></span>
+      <button class="btn-ghost" id="export-btn" title="Export CSV">↓ Export</button>
+      <button class="btn-ghost" id="clear-btn" title="Clear today">✕ Clear day</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left: Add + Stats -->
+    <section class="left-col">
+      <div class="stat-grid">
+        <div class="stat-card accent">
+          <div class="stat-label">Today's Hours</div>
+          <div class="stat-value" id="total-hours">0.0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tasks Done</div>
+          <div class="stat-value" id="tasks-done">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">In Progress</div>
+          <div class="stat-value" id="tasks-progress">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Streak Days</div>
+          <div class="stat-value" id="streak-days">0</div>
+        </div>
+      </div>
+
+      <div class="add-panel">
+        <h2 class="panel-title">Log Work</h2>
+        <div class="field">
+          <label>Task Name</label>
+          <input type="text" id="task-name" placeholder="e.g. Fix login bug" maxlength="80" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Category</label>
+            <select id="task-category">
+              <option value="development">Development</option>
+              <option value="design">Design</option>
+              <option value="meeting">Meeting</option>
+              <option value="research">Research</option>
+              <option value="review">Review</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Start Time</label>
+            <input type="time" id="task-start" />
+          </div>
+          <div class="field">
+            <label>End Time</label>
+            <input type="time" id="task-end" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Notes</label>
+          <textarea id="task-notes" placeholder="Any details, blockers, or notes..." rows="3"></textarea>
+        </div>
+        <button class="btn-add" id="add-btn">+ Add Task</button>
+      </div>
+
+      <!-- Weekly chart -->
+      <div class="week-panel">
+        <h2 class="panel-title">This Week</h2>
+        <div class="bar-chart" id="week-chart"></div>
+        <div class="bar-labels" id="week-labels"></div>
+      </div>
+    </section>
+
+    <!-- Right: Task list -->
+    <section class="right-col">
+      <div class="list-header">
+        <h2 class="panel-title">Today's Log</h2>
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="in-progress">In Progress</button>
+          <button class="tab" data-filter="done">Done</button>
+        </div>
+      </div>
+
+      <div class="task-list" id="task-list">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">◎</div>
+          <p>No tasks yet. Add your first task to start tracking.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Task</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="field">
+        <label>Task Name</label>
+        <input type="text" id="edit-name" maxlength="80" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Category</label>
+          <select id="edit-category">
+            <option value="development">Development</option>
+            <option value="design">Design</option>
+            <option value="meeting">Meeting</option>
+            <option value="research">Research</option>
+            <option value="review">Review</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Priority</label>
+          <select id="edit-priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Start Time</label>
+          <input type="time" id="edit-start" />
+        </div>
+        <div class="field">
+          <label>End Time</label>
+          <input type="time" id="edit-end" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Notes</label>
+        <textarea id="edit-notes" rows="3"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="modal-cancel">Cancel</button>
+        <button class="btn-add" id="modal-save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
